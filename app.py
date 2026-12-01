@@ -336,12 +336,7 @@ def api_stream():
 
     return Response(event_generator(), mimetype='text/event-stream')
 
+app = app
+
 if __name__ == '__main__':
-    try:
-        sys.stdout.reconfigure(encoding='utf-8')
-    except Exception:
-        pass
-    print("=" * 60)
-    print("[+] NEX-OTP WEB DASHBOARD RUNNING AT http://127.0.0.1:5000")
-    print("=" * 60)
-    app.run(host='0.0.0.0', port=5000, debug=False)
+    app.run()
